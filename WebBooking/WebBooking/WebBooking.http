@@ -1,0 +1,6 @@
+@WebBooking_HostAddress = http://localhost:5123
+
+GET {{WebBooking_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
