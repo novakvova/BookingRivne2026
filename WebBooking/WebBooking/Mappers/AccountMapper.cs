@@ -1,6 +1,7 @@
 using Riok.Mapperly.Abstractions;
 using WebBooking.Data.Entities.Identity;
 using WebBooking.Models.Account;
+using WebBooking.Models.Seeder;
 
 namespace WebBooking.Mappers;
 
@@ -22,6 +23,12 @@ public partial class AccountMapper
     [MapperIgnoreSource(nameof(GoogleAccountModel.GoogleId))]
     [MapperIgnoreSource(nameof(GoogleAccountModel.Picture))]
     public partial UserEntity ToUserEntity(GoogleAccountModel model);
+
+    [MapProperty(nameof(SeederUserModel.Email), nameof(UserEntity.UserName))]
+    [MapperIgnoreSource(nameof(SeederUserModel.ImagePath))]
+    [MapperIgnoreSource(nameof(SeederUserModel.Password))]
+    [MapperIgnoreSource(nameof(SeederUserModel.Roles))]
+    public partial UserEntity ToUserEntity(SeederUserModel model);
 
     // У сутності багато полів Identity, тому тут обов'язкові всі поля ПРИЗНАЧЕННЯ.
     // Ролі завантажуються через UserManager і заповнюються в сервісі.

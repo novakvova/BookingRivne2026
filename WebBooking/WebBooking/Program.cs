@@ -6,12 +6,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using Quartz;
 using System.Text;
 using WebBooking.Abstract;
 using WebBooking.Concrete;
 using WebBooking.Data;
 using WebBooking.Data.Entities.Identity;
 using WebBooking.Filters;
+using WebBooking.Jobs;
 using WebBooking.Mappers;
 using WebBooking.SMTP;
 using WebBooking.Validators.Account;
@@ -74,6 +76,18 @@ builder.Services.AddScoped<ISeedService, SeedService>();
 
 // Мапери Mapperly без стану — один екземпляр на застосунок
 builder.Services.AddSingleton<AccountMapper>();
+
+// ---------- Quartz: seed (міграції, ролі, користувачі) один раз при старті ----------
+builder.Services.AddQuartz(q =>
+{
+    q.AddJob<SeedDataJob>(j => j.WithIdentity(SeedDataJob.Key));
+    q.AddTrigger(t => t
+        .ForJob(SeedDataJob.Key)
+        .WithIdentity($"{nameof(SeedDataJob)}-trigger")
+        .StartNow());
+});
+// Під час зупинки застосунку чекаємо завершення задач
+builder.Services.AddQuartzHostedService(options => options.WaitForJobsToComplete = true);
 
 // ---------- MVC + валідація ----------
 builder.Services.AddControllers();
@@ -139,22 +153,6 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
-
-// ---------- Міграції та ролі при старті ----------
-using (var scope = app.Services.CreateScope())
-{
-    var seedService = scope.ServiceProvider.GetRequiredService<ISeedService>();
-    try
-    {
-        await seedService.MigrateAsync();
-        await seedService.SeedRolesAsync();
-    }
-    catch (Exception ex)
-    {
-        // Наприклад, ще не створено міграції або БД недоступна — застосунок все одно стартує
-        app.Logger.LogError(ex, "Seed: помилка ініціалізації БД");
-    }
-}
 
 // ---------- Статичні файли зображень ----------
 var imagesDir = builder.Configuration["ImagesDir"] ?? "images";
