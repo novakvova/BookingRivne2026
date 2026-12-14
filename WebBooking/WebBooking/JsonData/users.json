@@ -1,0 +1,47 @@
+[
+  {
+    "FirstName": "Микола",
+    "LastName": "Морква",
+    "Email": "admin@webbooking.com",
+    "PhoneNumber": "+380501111111",
+    "Password": "Admin123!",
+    "ImagePath": "https://i.pravatar.cc/1200?img=12",
+    "Roles": [ "admin" ]
+  },
+  {
+    "FirstName": "Андрій",
+    "LastName": "Коваленко",
+    "Email": "andrii.kovalenko@example.com",
+    "PhoneNumber": "+380502222222",
+    "Password": "Andrii123!",
+    "ImagePath": "https://i.pravatar.cc/1200?img=13",
+    "Roles": [ "realtor" ]
+  },
+  {
+    "FirstName": "Олена",
+    "LastName": "Бондар",
+    "Email": "olena.bondar@example.com",
+    "PhoneNumber": "+380503333333",
+    "Password": "Olena123!",
+    "ImagePath": "https://i.pravatar.cc/1200?img=45",
+    "Roles": [ "realtor" ]
+  },
+  {
+    "FirstName": "Марія",
+    "LastName": "Савчук",
+    "Email": "mariia.savchuk@example.com",
+    "PhoneNumber": "+380504444444",
+    "Password": "Mariia123!",
+    "ImagePath": "https://i.pravatar.cc/1200?img=47",
+    "Roles": [ "client" ]
+  },
+  {
+    "FirstName": "Ігор",
+    "LastName": "Мельник",
+    "Email": "ihor.melnyk@example.com",
+    "PhoneNumber": "+380505555555",
+    "Password": "Ihor123!",
+    "ImagePath": "https://i.pravatar.cc/1200?img=33",
+    "Roles": [ "client" ]
+  }
+]
